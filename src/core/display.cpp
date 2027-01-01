@@ -1023,8 +1023,8 @@ Opt_Coord drawOptions(
 
     tft.drawPixel(0, 0, bruceConfig.bgColor);
     if (firstRender) {
-        tft.fillRoundRect(boxX, boxTopY, boxW, boxH, 5, bgcolor);
-        tft.drawRoundRect(boxX, boxTopY, boxW, boxH, 5, fgcolor);
+        tft.fillRoundRect(boxX, boxTopY, boxW, boxH, 10, bgcolor);
+        tft.drawRoundRect(boxX, boxTopY, boxW, boxH, 10, fgcolor);
     } else if (init != last_init) {
         tft.fillRect(boxX + 2, contentTopY, boxW - 4, totalRows * rowHeightPx, bgcolor);
     }
@@ -1074,11 +1074,16 @@ Opt_Coord drawOptions(
             options[i].h = FM * LH + 4;
             // Erase previously highlited element,
             if (i == last_index) {
-                tft.fillRoundRect(boxX + 2, cursorY + 2, boxW - 4, FM * LH + 2, 3, bruceConfig.bgColor);
+                tft.fillRoundRect(boxX + 2, cursorY + 2, boxW - 4, FM * LH + 2, 6, bruceConfig.bgColor);
             }
             if (i == index) {
                 uint16_t highlightColor = options[i].hasColor ? options[i].color : bruceConfig.priColor;
-                tft.fillRoundRect(boxX + 2, cursorY + 2, boxW - 4, FM * LH + 2, 3, highlightColor);
+                // Rounded selection card (no more hard 3px-radius block)
+                tft.fillRoundRect(boxX + 2, cursorY + 2, boxW - 4, FM * LH + 2, 6, highlightColor);
+                // Slim brighter accent bar on the leading edge reads as "selected"
+                // without needing a ">" caret eating into the label text.
+                uint16_t accentColor = getColorVariation(highlightColor, 50, 1);
+                tft.fillRoundRect(boxX + 2, cursorY + 2, 4, FM * LH + 2, 2, accentColor);
             }
 
             if (options[i].selected) tft.setTextColor(selcolor, bgcolor); // if selected, change Text color
@@ -1086,15 +1091,14 @@ Opt_Coord drawOptions(
             else tft.setTextColor(fgcolor, bgcolor);
             if (!options[i].enabled) tft.setTextColor(TFT_DARKGREY, bgcolor);
 
-            String text = "";
+            String text = " ";
             if (i == index) {
-                text += ">";
                 coord.x = boxX + BORDER_OFFSET_FROM_SCREEN_EDGE + FM * LW;
                 coord.y = tft.getCursorY() + 4;
                 coord.size = (boxW - 10) / (LW * FM) - 1;
                 coord.fgcolor = options[i].hasColor ? options[i].color : fgcolor;
                 coord.bgcolor = bgcolor;
-            } else text += " ";
+            }
             text += String(options[i].label) + "                                                      ";
             tft.setCursor(boxX + BORDER_OFFSET_FROM_SCREEN_EDGE, tft.getCursorY() + 4);
 

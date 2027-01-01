@@ -3,8 +3,11 @@
 #include "sd_functions.h"
 #include <ArduinoJson.h>
 
-#define DEFAULT_PRICOLOR 0xA80F
-#define DEFAULT_SECCOLOR 0xCB76
+// Cleaner default accent: a desaturated cyan/mint instead of the old muted
+// orange-red, closer to the "flat, calm accent on near-black" look of modern
+// pentest-tool UIs. Fully overridden by any theme.json the user loads.
+#define DEFAULT_PRICOLOR 0x07F4
+#define DEFAULT_SECCOLOR 0x0309
 
 struct themeFiles {
     String wifi = "";
