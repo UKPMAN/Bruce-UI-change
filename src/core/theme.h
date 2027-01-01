@@ -3,11 +3,10 @@
 #include "sd_functions.h"
 #include <ArduinoJson.h>
 
-// Cleaner default accent: a desaturated cyan/mint instead of the old muted
-// orange-red, closer to the "flat, calm accent on near-black" look of modern
-// pentest-tool UIs. Fully overridden by any theme.json the user loads.
-#define DEFAULT_PRICOLOR 0x07F4
-#define DEFAULT_SECCOLOR 0x0309
+// Bruce UI Rework: warm amber accent on a dark, restrained palette.
+// User-loaded theme.json files can still override these defaults.
+#define DEFAULT_PRICOLOR 0xE528 // warm amber (#E5A642)
+#define DEFAULT_SECCOLOR 0x6A44 // muted bronze (#6B4A22)
 
 struct themeFiles {
     String wifi = "";
