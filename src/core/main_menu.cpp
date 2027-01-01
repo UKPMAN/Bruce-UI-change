@@ -251,19 +251,28 @@ void MainMenu::drawGridCell(int index, bool selected) {
     options[index].w = _grid.cellW;
     options[index].h = _grid.cellH;
 
-    uint16_t bgColor = selected ? bruceConfig.priColor : bruceConfig.bgColor;
-    uint16_t fgColor = selected ? bruceConfig.bgColor : bruceConfig.priColor;
+    // Keep the dashboard quiet: dark cards, a fine bronze edge, and amber
+    // only where it helps identify the current selection.
+    const uint16_t cardBg = bruceConfig.bgColor;
+    const uint16_t cardEdge = bruceConfig.secColor;
+    const uint16_t accent = bruceConfig.priColor;
+    const uint16_t labelColor = selected ? accent : TFT_LIGHTGREY;
 
-    tft.fillRect(x, y, _grid.cellW, _grid.cellH, bruceConfig.bgColor);
-    if (selected) tft.fillRoundRect(x + 1, y + 1, _grid.cellW - 2, _grid.cellH - 2, 3, bgColor);
+    tft.fillRect(x, y, _grid.cellW, _grid.cellH, cardBg);
+    tft.drawRoundRect(x + 2, y + 2, _grid.cellW - 4, _grid.cellH - 4, 5,
+                      selected ? accent : cardEdge);
+    if (selected) {
+        // Small amber marker gives selection a clear focus without flooding the tile.
+        tft.fillRoundRect(x + 5, y + 5, 3, _grid.cellH - 10, 1, accent);
+    }
 
     MenuItemInterface *item = static_cast<MenuItemInterface *>(options[index].hoverPointer);
     if (item)
-        item->drawIconInBox(x + _grid.cellW / 2, y + 3 + _grid.iconBox / 2, _grid.iconBox, fgColor, bgColor);
+        item->drawIconInBox(x + _grid.cellW / 2, y + 3 + _grid.iconBox / 2, _grid.iconBox, accent, cardBg);
 
     int maxChars = (_grid.cellW - 4) / (LW * _grid.labelSize);
     tft.setTextSize(_grid.labelSize);
-    tft.setTextColor(fgColor, bgColor);
+    tft.setTextColor(labelColor, cardBg);
     tft.drawCentreString(
         options[index].label.substring(0, maxChars),
         x + _grid.cellW / 2,
